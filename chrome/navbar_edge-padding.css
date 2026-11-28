@@ -1,0 +1,46 @@
+/*
+ * Even out the space at both ends of the nav bar when buttons around them are
+ * collapsed, so the first and last visible items sit the same distance from the edge.
+ * On wide windows the last item lines up with the URL bar's margin instead.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#nav-bar-customization-target > :first-child:not([disabled], #unified-extensions-button) {
+  &:is(toolbarbutton) {
+    padding-inline-start: var(--toolbarbutton-padding-outer) !important;
+  }
+
+  &:is(toolbaritem) {
+    padding-inline-start: 0 !important;
+  }
+}
+
+#nav-bar-customization-target > :nth-last-child(1 of :is(toolbarbutton, toolbaritem):not([disabled], #unified-extensions-button)) {
+  @media (width >= 1200px) {
+    &:is(#stop-reload-button, .unified-extensions-item) {
+      padding-inline-end: calc(var(--urlbar-margin-inline) - var(--toolbarbutton-padding-outer)) !important;
+    }
+
+    &:not(#urlbar-container, #stop-reload-button, .unified-extensions-item) {
+      padding-inline-end: var(--urlbar-margin-inline) !important;
+    }
+  }
+
+  @media (width < 1200px) {
+    &:is(#urlbar-container) {
+      margin-inline-end: var(--toolbar-padding-inline) !important;
+    }
+
+    &:is(#stop-reload-button, .unified-extensions-item) {
+      padding-inline-end: calc(var(--toolbar-padding-inline) - var(--toolbarbutton-padding-outer)) !important;
+    }
+
+    &:not(#urlbar-container, #stop-reload-button, .unified-extensions-item) {
+      padding-inline-end: var(--toolbar-padding-inline) !important;
+    }
+  }
+}
+
+.toolbaritem-combined-buttons {
+  margin-inline: 0 !important;
+}

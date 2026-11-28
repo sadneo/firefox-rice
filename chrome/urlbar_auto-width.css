@@ -1,0 +1,8 @@
+/*
+ * Let the URL bar size itself from the flexible spaces around it instead of a fixed width.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#urlbar-container {
+  width: auto !important;
+}

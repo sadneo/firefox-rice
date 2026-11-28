@@ -1,0 +1,8 @@
+/*
+ * Let the window frame colour show through the nav bar so the toolbox reads as one surface.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#nav-bar {
+  background: none !important;
+}

@@ -1,0 +1,10 @@
+/*
+ * Always show the site identity (shield/lock) box at the start of the URL bar.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#identity-box {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}

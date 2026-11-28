@@ -1,0 +1,8 @@
+/*
+ * Hide the horizontal tab strip; Sidebery in the sidebar is the tab list.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#TabsToolbar {
+  visibility: collapse !important;
+}

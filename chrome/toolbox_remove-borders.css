@@ -1,0 +1,15 @@
+/*
+ * Drop the hairline borders around the toolbox, popup menus, panels and the
+ * focused URL bar for a flatter chrome.
+ * Tested: LibreWolf 160.0-1
+ */
+
+:root {
+  --panel-border-color: transparent !important;
+  --toolbar-field-border-color-focus: transparent !important;
+}
+
+#navigator-toolbox,
+.menupopup-arrowscrollbox {
+  border: none !important;
+}

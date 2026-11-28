@@ -1,0 +1,9 @@
+/*
+ * Hide the page action icons (bookmark star, reader view, translations, zoom…)
+ * and the Go arrow until the URL bar is hovered or focused.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#urlbar:not(:hover, [focused]) :is(#page-action-buttons, #urlbar-go-button) {
+  display: none !important;
+}

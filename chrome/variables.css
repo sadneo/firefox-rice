@@ -1,0 +1,55 @@
+/*
+ * Shared tokens for the rice. Every custom property the feature files use is
+ * defined here, prefixed --rice- so it can't collide with Firefox's own.
+ * Tested: LibreWolf 160.0-1
+ */
+
+:root {
+  /* Width of a standard 16px toolbar button, used when revealing collapsed buttons. */
+  --rice-button-width: calc(2 * var(--toolbarbutton-padding-inner) + 16px);
+
+  /* Collapse/reveal animation for hidden toolbar buttons. */
+  --rice-reveal-duration: 100ms;
+  --rice-reveal-delay: 450ms;
+
+  /* Find bar: which option toggles show (1 = shown, 0 = hidden) and their order. */
+  --rice-findbar-show-highlight-all: 1;
+  --rice-findbar-show-match-case: 1;
+  --rice-findbar-show-match-diacritics: 1;
+  --rice-findbar-show-whole-words: 1;
+  --rice-findbar-order-highlight-all: 0;
+  --rice-findbar-order-match-case: 1;
+  --rice-findbar-order-match-diacritics: 2;
+  --rice-findbar-order-whole-words: 3;
+
+  /* Find bar sizing, derived from the toggles above. */
+  --rice-findbar-toggle-width: 30px;
+  --rice-findbar-toggle-height: 24px;
+  --rice-findbar-toggle-gap: 4px;
+  --rice-findbar-inset: max(2vw, 30px);
+  --rice-findbar-min-width: calc(450px - 2 * var(--rice-findbar-inset));
+  --rice-findbar-max-width: calc(100vw - 2 * var(--rice-findbar-inset));
+  /* Space the close button and found-matches label take next to the textbox. */
+  --rice-findbar-chrome-width: 116px;
+  --rice-findbar-shown-toggles: calc(
+    var(--rice-findbar-show-highlight-all) + var(--rice-findbar-show-match-case) +
+    var(--rice-findbar-show-match-diacritics) + var(--rice-findbar-show-whole-words)
+  );
+  --rice-findbar-any-toggle: round(up, calc(var(--rice-findbar-shown-toggles) / 4));
+  --rice-findbar-options-width: calc(
+    var(--rice-findbar-shown-toggles) * (var(--rice-findbar-toggle-width) + var(--rice-findbar-toggle-gap)) +
+    var(--rice-findbar-toggle-gap) * var(--rice-findbar-any-toggle)
+  );
+  /* How far the find bar grows from its minimum toward the window width (0–1). */
+  --rice-findbar-grow: 0.3;
+  --rice-findbar-min-width-expanded: calc(var(--rice-findbar-min-width) + var(--rice-findbar-options-width));
+  --rice-findbar-width: clamp(
+    var(--rice-findbar-min-width-expanded),
+    calc(var(--rice-findbar-min-width-expanded) + (var(--rice-findbar-max-width) - var(--rice-findbar-min-width-expanded)) * var(--rice-findbar-grow)),
+    var(--rice-findbar-max-width)
+  );
+  --rice-findbar-textbox-min-width: calc(var(--rice-findbar-min-width) - var(--rice-findbar-chrome-width));
+  --rice-findbar-textbox-width: calc(
+    var(--rice-findbar-width) - var(--rice-findbar-chrome-width) - var(--rice-findbar-options-width)
+  );
+}

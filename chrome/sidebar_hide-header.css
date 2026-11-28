@@ -1,0 +1,13 @@
+/*
+ * Hide the sidebar header ("Main  ✕") above Sidebery; Sidebery has its own nav
+ * bar. #sidebar-header is the classic header, #sidebar-panel-header the revamp
+ * one in the browser window, and sidebar-panel-header the one inside the
+ * extension panel document.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#sidebar-header,
+#sidebar-panel-header,
+sidebar-panel-header {
+  display: none !important;
+}

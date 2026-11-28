@@ -1,0 +1,9 @@
+/*
+ * Remove the "This time, search with:" row of search engine buttons from the
+ * bottom of the URL bar dropdown.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#urlbar :is(.search-one-offs, .search-panel-one-offs-header) {
+  display: none !important;
+}

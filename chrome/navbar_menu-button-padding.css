@@ -1,0 +1,8 @@
+/*
+ * Keep the ☰ menu button off the window edge by the toolbar's own end padding.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#PanelUI-menu-button {
+  padding-inline: var(--toolbarbutton-padding-outer) var(--toolbar-padding-inline) !important;
+}

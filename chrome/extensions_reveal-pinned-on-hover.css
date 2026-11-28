@@ -1,0 +1,38 @@
+/*
+ * Collapse pinned extension buttons in the nav bar and fade them in while the
+ * right-hand end of the nav bar (anything after the URL bar, or the ☰ button) is
+ * hovered or one of their popups is open. Hovering the URL bar itself doesn't
+ * reveal them, so it doesn't shrink under the cursor. Always shown in Customize mode.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#nav-bar .webextension-browser-action {
+  overflow: clip !important;
+  box-sizing: content-box !important;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: width var(--rice-reveal-duration) ease-out, padding var(--rice-reveal-duration) ease-out,
+      opacity var(--rice-reveal-duration) ease-out !important;
+  }
+}
+
+:root:not([customizing]) #nav-bar .webextension-browser-action {
+  width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+
+  &[open="true"] {
+    width: var(--rice-button-width) !important;
+    padding-inline: var(--toolbarbutton-padding-outer) !important;
+    opacity: 1 !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #nav-bar:has(#urlbar-container ~ :hover, #PanelUI-button:hover) & {
+      width: var(--rice-button-width) !important;
+      padding-inline: var(--toolbarbutton-padding-outer) !important;
+      opacity: 1 !important;
+    }
+  }
+}

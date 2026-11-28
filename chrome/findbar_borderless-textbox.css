@@ -1,0 +1,43 @@
+/*
+ * Borderless find textbox sized from the find bar width, with the match count
+ * drawn inside its end edge. Other find bar labels are hidden. Keyboard focus
+ * still shows the standard focus ring.
+ * Tested: LibreWolf 160.0-1
+ */
+
+.findbar-textbox {
+  width: var(--rice-findbar-textbox-width) !important;
+  min-width: var(--rice-findbar-textbox-min-width) !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  &:focus-visible {
+    outline: var(--focus-outline) !important;
+    outline-offset: var(--focus-outline-inset) !important;
+  }
+
+  &:not([status]) {
+    background-color: transparent !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:focus, [status]):hover {
+      background-color: var(--toolbar-field-background-color) !important;
+    }
+  }
+}
+
+.findbar-label:not(.found-matches) {
+  display: none !important;
+}
+
+.found-matches {
+  position: absolute !important;
+  inset-inline-end: calc(100% - var(--rice-findbar-textbox-width)) !important;
+  text-align: end !important;
+  margin: 0 !important;
+}
+
+.findbar-closebutton {
+  margin-inline-start: calc(var(--rice-findbar-toggle-gap) * var(--rice-findbar-any-toggle)) !important;
+}

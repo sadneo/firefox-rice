@@ -1,0 +1,39 @@
+/*
+ * Collapse the Extensions (puzzle) button and reveal it after a short delay when
+ * hovering the ☰ menu button or the button itself, or when it is open or needs
+ * attention. Always shown in Customize mode.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#unified-extensions-button {
+  order: 10000 !important;
+  width: var(--rice-button-width) !important;
+  padding-block: 0 !important;
+  padding-inline: var(--toolbarbutton-padding-outer) !important;
+  box-sizing: content-box !important;
+  justify-content: flex-start !important;
+  overflow: clip !important;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: width var(--rice-reveal-duration) ease-out, padding var(--rice-reveal-duration) ease-out !important;
+  }
+}
+
+:root:not([customizing]) #unified-extensions-button {
+  width: 0 !important;
+  padding: 0 !important;
+
+  &:is([open], [attention]) {
+    width: var(--rice-button-width) !important;
+    padding-inline: var(--toolbarbutton-padding-outer) !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #nav-bar:has(#PanelUI-menu-button:not([open]):hover) &,
+    &:hover {
+      width: var(--rice-button-width) !important;
+      padding-inline: var(--toolbarbutton-padding-outer) !important;
+      transition-delay: var(--rice-reveal-delay) !important;
+    }
+  }
+}

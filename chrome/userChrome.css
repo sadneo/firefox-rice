@@ -1,1 +1,38 @@
-/* userChrome.css — LibreWolf browser chrome customizations. */
+/*
+ * LibreWolf userChrome entry point. Only imports; each file is one feature.
+ * @import must stay above any other rule.
+ */
+
+@import url("variables.css");
+
+/* Toolbox */
+@import url("tabstrip_hide.css");
+@import url("toolbox_remove-borders.css");
+@import url("toolbox_hide-spacers-and-notifications.css");
+
+/* Sidebar */
+@import url("sidebar_hide-header.css");
+
+/* Nav bar */
+@import url("navbar_transparent-background.css");
+@import url("navbar_menu-button-padding.css");
+@import url("navbar_hide-disabled-back-forward.css");
+@import url("navbar_edge-padding.css");
+
+/* Extensions */
+@import url("extensions-button_reveal-on-hover.css");
+@import url("extensions_grayscale-pinned-icons.css");
+@import url("extensions_reveal-pinned-on-hover.css");
+
+/* URL bar */
+@import url("urlbar_auto-width.css");
+@import url("urlbar_hide-page-actions-until-hover.css");
+@import url("urlbar_always-show-identity-box.css");
+@import url("urlbar-popup_hide-one-off-search-buttons.css");
+
+/* Bookmarks toolbar */
+@import url("bookmarks-toolbar_rounded-compact.css");
+
+/* Find bar */
+@import url("findbar_borderless-textbox.css");
+@import url("findbar_icon-checkboxes.css");

@@ -1,0 +1,9 @@
+/*
+ * Show pinned extension icons in the nav bar in grayscale so they don't pull focus.
+ * Scoped to #nav-bar so icons in the Extensions panel keep their colour.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#nav-bar .webextension-browser-action .toolbarbutton-icon {
+  filter: grayscale(100%) !important;
+}

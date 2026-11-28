@@ -1,0 +1,23 @@
+/*
+ * Round the top corners of the bookmarks toolbar and tighten its buttons.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#PersonalToolbar {
+  border-start-start-radius: var(--tab-border-radius) !important;
+  border-start-end-radius: var(--tab-border-radius) !important;
+
+  toolbarbutton {
+    margin-block: 4px !important;
+  }
+}
+
+#PlacesToolbarItems toolbarbutton {
+  padding: var(--bookmark-block-padding) !important;
+}
+
+#PlacesChevron .toolbarbutton-icon {
+  width: calc(2 * var(--bookmark-block-padding) + 16px) !important;
+  height: calc(2 * var(--bookmark-block-padding) + 16px) !important;
+  padding: var(--bookmark-block-padding) !important;
+}
