@@ -1,0 +1,4 @@
+screenshots/
+test/.cache/
+# Personal info (emails, accounts) in the screenshot; kept locally only.
+reference/goal.png
