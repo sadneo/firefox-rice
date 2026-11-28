@@ -12,6 +12,10 @@
   --rice-reveal-duration: 100ms;
   --rice-reveal-delay: 450ms;
 
+  /* URL bar fill, mixed from the toolbar text colour so it follows the theme. */
+  --rice-urlbar-fill: color-mix(in srgb, var(--toolbar-text-color) 6%, transparent);
+  --rice-urlbar-fill-active: color-mix(in srgb, var(--toolbar-text-color) 9%, transparent);
+
   /* Find bar: which option toggles show (1 = shown, 0 = hidden) and their order. */
   --rice-findbar-show-highlight-all: 1;
   --rice-findbar-show-match-case: 1;

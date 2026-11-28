@@ -29,6 +29,7 @@
 
 /* URL bar */
 @import url("urlbar_auto-width.css");
+@import url("urlbar_soft-fill.css");
 @import url("urlbar_hide-page-actions-until-hover.css");
 @import url("urlbar_always-show-identity-box.css");
 @import url("urlbar-popup_hide-one-off-search-buttons.css");
