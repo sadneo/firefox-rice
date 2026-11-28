@@ -13,6 +13,9 @@
 /* Sidebar */
 @import url("sidebar_hide-header.css");
 
+/* Content area */
+@import url("content-area_square-flush-edges.css");
+
 /* Nav bar */
 @import url("navbar_transparent-background.css");
 @import url("navbar_menu-button-padding.css");

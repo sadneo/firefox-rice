@@ -1,0 +1,27 @@
+/*
+ * Nova frames the sidebar and page as rounded cards with a hairline along the
+ * top and a 4px splitter gutter between them. Square the corners, drop the top
+ * line so the toolbar runs straight into the content, and leave a single
+ * hairline between sidebar and page. The splitter keeps its 4px grab area but
+ * overlaps the hairline instead of taking up space, and keeps the revamp hover
+ * highlight so it's easy to find.
+ * Tested: LibreWolf 160.0-1
+ */
+
+#tabbrowser-tabpanels .browserContainer {
+  --content-area-start-radius: 0 !important;
+  border-block-start: none !important;
+}
+
+#sidebar-box {
+  --sidebar-box-start-start-radius: 0 !important;
+  --sidebar-box-start-end-radius: 0 !important;
+  border-block-start: none !important;
+  border-inline: none !important;
+}
+
+#sidebar-splitter {
+  border: none !important;
+  border-radius: 0 !important;
+  margin-inline: calc(var(--splitter-width) / -2) !important;
+}
