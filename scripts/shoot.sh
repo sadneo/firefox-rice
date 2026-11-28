@@ -23,8 +23,10 @@ shift || true
 urls=("$@")
 session=$cache/sidebery/sessionstore.jsonlz4 # from scripts/import-sidebery.sh
 [[ ${RICE_NO_SESSION:-0} == 1 ]] && session=""
-# With a real session the restored tabs are the test content; otherwise open the test page.
-[[ ${#urls[@]} -gt 0 || -s $session ]] || urls=("$root/test/page.html" "about:blank" "about:config")
+# With a real session the restored tabs are the test content; otherwise open the
+# test page (set once the profile exists, see below).
+test_tabs=0
+[[ ${#urls[@]} -gt 0 || -s $session ]] || test_tabs=1
 
 size=${RICE_SIZE:-1920x1080}
 wait_s=${RICE_WAIT:-5}
@@ -127,6 +129,11 @@ if [[ -s $session ]]; then
 fi
 # One-off pref overrides, e.g. RICE_PREFS='user_pref("browser.nova.enabled", false);'
 [[ -z ${RICE_PREFS:-} ]] || printf '%s\n' "$RICE_PREFS" >>"$profile/user.js"
+# Serve the test page from the temp profile so the URL bar shows no home path.
+if (( test_tabs )); then
+  cp "$root/test/page.html" "$profile/page.html"
+  urls=("file://$profile/page.html" "about:blank" "about:config")
+fi
 
 # Dedicated off-screen output so the user's workspaces are untouched.
 before=$(swaymsg -t get_outputs | jq -r '.[].name' | sort)
