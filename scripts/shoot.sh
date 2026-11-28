@@ -9,6 +9,10 @@
 #        RICE_KEEP=1          keep the temp profile for debugging
 #        RICE_REBUILD=1       force a rebuild of the cached template profile
 #        RICE_PREFS=...       extra user_pref() lines for this run only
+#        RICE_NO_SESSION=1    skip the imported real session (use test tabs)
+#        RICE_KEYS="ctrl+e ..." after the first capture, focus the window, press
+#                             each combo (wtype) and capture again as <out>-N.png
+#        RICE_KEY_WAIT=1.5    seconds to wait after each key press
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -17,7 +21,10 @@ template=$cache/profile-template
 out=${1:-$root/screenshots/latest.png}
 shift || true
 urls=("$@")
-[[ ${#urls[@]} -gt 0 ]] || urls=("$root/test/page.html" "about:blank" "about:config")
+session=$cache/sidebery/sessionstore.jsonlz4 # from scripts/import-sidebery.sh
+[[ ${RICE_NO_SESSION:-0} == 1 ]] && session=""
+# With a real session the restored tabs are the test content; otherwise open the test page.
+[[ ${#urls[@]} -gt 0 || -s $session ]] || urls=("$root/test/page.html" "about:blank" "about:config")
 
 size=${RICE_SIZE:-1920x1080}
 wait_s=${RICE_WAIT:-5}
@@ -49,13 +56,23 @@ trap cleanup EXIT
 # a headless first run, then the theme named by extensions.activeThemeID in
 # test/user.js is switched on in the add-on database. Rebuilt when its inputs
 # (incl. the repo path: the profile stores absolute paths) change.
-stamp=$( { echo "$root"; cat "$root/test/user.js" "$root/test/extensions.txt"; readlink -f "$(command -v librewolf)"; } | sha256sum | cut -c1-16)
+sidebery=$cache/sidebery # from scripts/import-sidebery.sh (optional)
+stamp=$( { echo "$root"; cat "$root/test/user.js" "$root/test/extensions.txt"; readlink -f "$(command -v librewolf)";
+  [[ -f $sidebery/uuid ]] && find "$sidebery" -type f -printf '%P %s %T@\n' | sort; } | sha256sum | cut -c1-16)
 
 build_template() {
   echo "building template profile ($stamp)..." >&2
   rm -rf "$template"
   mkdir -p "$template/extensions"
   cp "$root/test/user.js" "$template/user.js"
+
+  # Seed real Sidebery data under the same moz-extension UUID it was stored with.
+  if [[ -f $sidebery/uuid ]]; then
+    printf 'user_pref("extensions.webextensions.uuids", "{\\"{3c078156-979c-498b-8990-85f7987dd929}\\":\\"%s\\"}");\n' \
+      "$(cat "$sidebery/uuid")" >>"$template/user.js"
+    mkdir -p "$template/storage/default"
+    cp -a "$sidebery/storage/." "$template/storage/default/"
+  fi
 
   local ids=()
   while read -r id url; do
@@ -102,6 +119,12 @@ profile=$(mktemp -d "${TMPDIR:-/tmp}/rice-profile.XXXXXX")
 cp -a "$template/." "$profile/"
 mkdir -p "$profile/chrome"
 [[ ${RICE_NO_CHROME:-0} == 1 ]] || cp -r "$root/chrome/." "$profile/chrome/"
+# Restore the imported session lazily: only the selected tab loads.
+if [[ -s $session ]]; then
+  cp "$session" "$profile/sessionstore.jsonlz4"
+  printf '%s\n' 'user_pref("browser.startup.page", 3);' \
+    'user_pref("browser.sessionstore.restore_on_demand", true);' >>"$profile/user.js"
+fi
 # One-off pref overrides, e.g. RICE_PREFS='user_pref("browser.nova.enabled", false);'
 [[ -z ${RICE_PREFS:-} ]] || printf '%s\n' "$RICE_PREFS" >>"$profile/user.js"
 
@@ -125,10 +148,47 @@ done
 swaymsg -q "[app_id=\"$app_id\"] move container to output $output"
 # SwayFX dims unfocused windows; undo that for this window so colours are true.
 swaymsg -q "[app_id=\"$app_id\"] dim_inactive 0" 2>/dev/null || true
+# No title bar or border: the window fills the output, matching reference/goal.png.
+swaymsg -q "[app_id=\"$app_id\"] border none"
+# swaybar docks on every output; grow the output by what it takes so the
+# window itself is exactly RICE_SIZE.
+win_h() { swaymsg -t get_tree | jq -r --arg a "$app_id" '.. | objects | select(.app_id? == $a) | .rect.height' | head -n1; }
+want_h=${size#*x}
+have_h=$(win_h)
+if (( have_h < want_h )); then
+  swaymsg -q output "$output" mode "${size%x*}x$((2 * want_h - have_h))"
+fi
 sleep "$wait_s"
 
-geom=$(swaymsg -t get_tree | jq -r --arg a "$app_id" \
-  '.. | objects | select(.app_id? == $a) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -n1)
-[[ -n $geom ]] || { echo "window not found" >&2; exit 1; }
-grim -g "$geom" "$out"
-echo "$out"
+shoot() {
+  local geom
+  geom=$(swaymsg -t get_tree | jq -r --arg a "$app_id" \
+    '.. | objects | select(.app_id? == $a) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -n1)
+  [[ -n $geom ]] || { echo "window not found" >&2; exit 1; }
+  grim -g "$geom" "$1"
+  echo "$1"
+}
+shoot "$out"
+
+# Key presses: focus the test window, send each combo, capture after each as
+# <out>-1.png, <out>-2.png, ... then give focus back to the previous window.
+if [[ -n ${RICE_KEYS:-} ]]; then
+  wtype=$(command -v wtype || echo "$(nix build nixpkgs#wtype --no-link --print-out-paths)/bin/wtype")
+  prev=$(swaymsg -t get_tree | jq -r '.. | objects | select(.focused? == true) | .id' | head -n1)
+  swaymsg -q "[app_id=\"$app_id\"] focus"
+  sleep 0.5
+  n=0
+  for combo in $RICE_KEYS; do
+    IFS=+ read -ra parts <<<"$combo"
+    key=${parts[-1]}
+    mods=("${parts[@]:0:${#parts[@]}-1}")
+    args=()
+    for m in "${mods[@]}"; do args+=(-M "$m"); done
+    args+=(-k "$key")
+    for m in "${mods[@]}"; do args+=(-m "$m"); done
+    "$wtype" "${args[@]}"
+    sleep "${RICE_KEY_WAIT:-1.5}"
+    shoot "${out%.png}-$((++n)).png"
+  done
+  [[ -n $prev ]] && swaymsg -q "[con_id=$prev] focus" 2>/dev/null || true
+fi
