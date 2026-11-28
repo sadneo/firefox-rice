@@ -17,13 +17,14 @@ user_pref("browser.tabs.loadInBackground", true);
 // Nova redesign (the target chrome).
 user_pref("browser.nova.enabled", true);
 
-// Mirror the real profile: classic sidebar hosting Sidebery, no native vertical tabs.
-user_pref("sidebar.revamp", false);
+// Mirror the real profile: revamped sidebar hosting Sidebery, no native vertical tabs.
+user_pref("sidebar.revamp", true);
 user_pref("sidebar.verticalTabs", false);
 user_pref("browser.toolbars.bookmarks.visibility", "never");
+user_pref("browser.download.autohideButton", true);
 user_pref("browser.theme.toolbar-theme", 1);
 user_pref("extensions.activeThemeID", "{cb1e6534-4545-429e-9ee6-bc50c22ad5e2}");
-user_pref("browser.uiCustomization.state", "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[],\"nav-bar\":[\"customizableui-special-spring1\",\"customizableui-special-spring4\",\"back-button\",\"forward-button\",\"stop-reload-button\",\"vertical-spacer\",\"urlbar-container\",\"customizableui-special-spring2\",\"customizableui-special-spring5\",\"downloads-button\",\"unified-extensions-button\"],\"toolbar-menubar\":[\"menubar-items\"],\"TabsToolbar\":[\"tabbrowser-tabs\",\"new-tab-button\",\"alltabs-button\"],\"vertical-tabs\":[],\"PersonalToolbar\":[\"personal-bookmarks\"]},\"seen\":[],\"dirtyAreaCache\":[],\"currentVersion\":23,\"newElementCount\":0}");
+user_pref("browser.uiCustomization.state", "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[],\"nav-bar\":[\"customizableui-special-spring1\",\"customizableui-special-spring4\",\"back-button\",\"forward-button\",\"vertical-spacer\",\"urlbar-container\",\"reset-pbm-toolbar-button\",\"customizableui-special-spring2\",\"customizableui-special-spring5\",\"downloads-button\",\"unified-extensions-button\",\"_d634138d-c276-4fc8-924b-40a0ea21d284_-browser-action\"],\"toolbar-menubar\":[\"menubar-items\"],\"TabsToolbar\":[\"tabbrowser-tabs\",\"new-tab-button\",\"alltabs-button\"],\"vertical-tabs\":[],\"PersonalToolbar\":[\"personal-bookmarks\"]},\"seen\":[],\"dirtyAreaCache\":[],\"currentVersion\":23,\"newElementCount\":0}");
 
 // Enable sideloaded extensions from test/extensions.txt without prompts.
 user_pref("extensions.autoDisableScopes", 0);
