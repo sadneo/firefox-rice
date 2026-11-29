@@ -14,6 +14,10 @@
 #        RICE_KEYS="ctrl+e ..." after the first capture, focus the window, press
 #                             each combo (wtype) and capture again as <out>-N.png
 #        RICE_KEY_WAIT=1.5    seconds to wait after each key press
+#        RICE_DRIVER="cmd ..." after the first capture, run cmd with Firefox under
+#                             Marionette (RICE_MARIONETTE_PORT, RICE_WINDOW="x,y wxh"
+#                             of the window on screen, RICE_OUT=<out>), e.g.
+#                             scripts/states.py; see scripts/reference.sh
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -145,7 +149,16 @@ output=$(comm -13 <(echo "$before") <(swaymsg -t get_outputs | jq -r '.[].name' 
 [[ -n $output ]] || { echo "failed to create sway output" >&2; exit 1; }
 swaymsg -q output "$output" mode "$size"
 
-librewolf --new-instance --no-remote --profile "$profile" --name "$app_id" "${urls[@]}" \
+# Marionette (remote control) only when a driver will use it. Chrome-context
+# scripts need MOZ_REMOTE_ALLOW_SYSTEM_ACCESS since Firefox 159.
+marionette=()
+if [[ -n ${RICE_DRIVER:-} ]]; then
+  export RICE_MARIONETTE_PORT=$((20000 + $$ % 10000))
+  printf 'user_pref("marionette.port", %d);\n' "$RICE_MARIONETTE_PORT" >>"$profile/user.js"
+  marionette=(--marionette)
+  export MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1
+fi
+librewolf --new-instance --no-remote --profile "$profile" --name "$app_id" "${marionette[@]}" "${urls[@]}" \
   >"$profile/stdout.log" 2>&1 &
 pid=$!
 
@@ -179,6 +192,12 @@ shoot() {
   echo "$1"
 }
 shoot "$out"
+
+if [[ -n ${RICE_DRIVER:-} ]]; then
+  RICE_WINDOW=$(swaymsg -t get_tree | jq -r --arg a "$app_id" \
+    '.. | objects | select(.app_id? == $a) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' | head -n1) \
+    RICE_OUT=$out $RICE_DRIVER
+fi
 
 # Key presses: focus the test window, send each combo, capture after each as
 # <out>-1.png, <out>-2.png, ... then give focus back to the previous window.
