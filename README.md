@@ -2,10 +2,82 @@
 
 # firefox-rice
 
-Created in [T3 Code](https://t3.codes).
-
 LibreWolf `userChrome.css` rice for the Nova redesign, with Sidebery in the
 revamped sidebar and the Flexoki Light theme.
+
+**What it's going for:** [docs/design.md](docs/design.md) covers the five
+design decisions behind every file in `chrome/`.
+
+## Reference
+
+The rice in every state it changes: LibreWolf 160, test profile, no real
+session. Regenerate with `scripts/reference.sh`; index in
+[reference/v1/](reference/v1/README.md).
+
+**Window at rest**
+
+![window at rest](reference/v1/window.png)
+
+**Nav bar**: at rest. No Back/Forward, extensions collapsed, soft URL bar fill.
+
+![navbar](reference/v1/navbar.png)
+
+**Back/Forward**: slide in once there is history.
+
+![navbar-back-forward](reference/v1/navbar-back-forward.png)
+
+**URL bar hovered**: stronger fill, page actions (star, reader view…) shown.
+
+![urlbar-hover](reference/v1/urlbar-hover.png)
+
+**URL bar focused**
+
+![urlbar-focused](reference/v1/urlbar-focused.png)
+
+**URL bar dropdown**: no "This time, search with" row.
+
+![urlbar-dropdown](reference/v1/urlbar-dropdown.png)
+
+**Right end of the nav bar hovered**: pinned extensions and the Extensions
+button revealed, in grayscale.
+
+![navbar-end-hover](reference/v1/navbar-end-hover.png)
+
+**Extensions panel**: no border. Pinned extensions live in the nav bar, so it
+lists none.
+
+![extensions-panel](reference/v1/extensions-panel.png)
+
+**Bookmark star panel**: the page actions stay shown while it is open.
+
+![bookmark-panel](reference/v1/bookmark-panel.png)
+
+**☰ menu**: borderless panel, ☰ button kept off the window edge.
+
+![app-menu](reference/v1/app-menu.png)
+
+**Context menu** (toolbar): no border.
+
+![context-menu](reference/v1/context-menu.png)
+
+**Find bar**: borderless field with the match count inside, icon toggles.
+
+![findbar](reference/v1/findbar.png)
+
+**Sidebar/page splitter hovered**: the revamp highlight on a single hairline.
+
+![sidebar-splitter-hover](reference/v1/sidebar-splitter-hover.png)
+
+**Bookmarks toolbar** (off in the real profile): rounded top corners, compact
+buttons.
+
+![bookmarks-toolbar](reference/v1/bookmarks-toolbar.png)
+
+**Stock LibreWolf for comparison** (no userChrome): Nova on, then Nova off.
+
+![stock, Nova on](reference/v0/baseline-nova.png)
+
+![stock, Nova off](reference/v0/baseline-classic.png)
 
 ## Where I left off
 
