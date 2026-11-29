@@ -1,9 +1,28 @@
 /*
- * Hide the page action icons (bookmark star, reader view, translations, zoom…)
- * and the Go arrow until the URL bar is hovered or focused.
+ * Hide the page action icons (bookmark star, reader view, translations, zoom,
+ * extension page actions…) and the Go arrow until the URL bar is hovered or
+ * focused.
+ *
+ * The page actions are made invisible rather than removed: their panels
+ * (bookmark editor, extension popups) anchor to them, and Firefox only
+ * anchors to a button with a non-zero box. Taken out of flow at the end of
+ * the bar, they keep their size and position without taking space from the
+ * URL. While one of them has its panel open ([open] on the anchor) they stay
+ * shown, so moving the pointer into the panel doesn't pull the anchor away.
  * Tested: LibreWolf 160.0-1
  */
 
-#urlbar:not(:hover, [focused]) :is(#page-action-buttons, #urlbar-go-button) {
+#urlbar .urlbar-input-container {
+  position: relative !important;
+}
+
+#urlbar:not(:hover, :focus-within, [focused], :has(#page-action-buttons [open])) #page-action-buttons {
+  position: absolute !important;
+  inset-inline-end: var(--urlbar-input-container-padding) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#urlbar:not(:hover, [focused]) #urlbar-go-button {
   display: none !important;
 }
