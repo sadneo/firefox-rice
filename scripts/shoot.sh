@@ -9,6 +9,7 @@
 #        RICE_KEEP=1          keep the temp profile for debugging
 #        RICE_REBUILD=1       force a rebuild of the cached template profile
 #        RICE_PREFS=...       extra user_pref() lines for this run only
+#        RICE_SETTINGS=1      apply config/settings.json (scripts/apply-settings.sh) to the profile
 #        RICE_NO_SESSION=1    skip the imported real session (use test tabs)
 #        RICE_KEYS="ctrl+e ..." after the first capture, focus the window, press
 #                             each combo (wtype) and capture again as <out>-N.png
@@ -129,6 +130,8 @@ if [[ -s $session ]]; then
 fi
 # One-off pref overrides, e.g. RICE_PREFS='user_pref("browser.nova.enabled", false);'
 [[ -z ${RICE_PREFS:-} ]] || printf '%s\n' "$RICE_PREFS" >>"$profile/user.js"
+# Settings from config/settings.json, as scripts/apply-settings.sh would apply them.
+[[ ${RICE_SETTINGS:-0} != 1 ]] || "$root/scripts/apply-settings.sh" "$profile" >&2
 # Serve the test page from the temp profile so the URL bar shows no home path.
 if (( test_tabs )); then
   cp "$root/test/page.html" "$profile/page.html"

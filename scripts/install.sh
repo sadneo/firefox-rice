@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Install chrome/ into the real LibreWolf profile, replacing what's there.
 # The existing chrome/ is moved to chrome~ (any previous chrome~ is deleted
-# first), so the last install can be restored by hand. Prefs are not touched;
-# the ones the rice expects are printed at the end.
+# first), so the last install can be restored by hand. Prefs are not touched
+# (see scripts/apply-settings.sh).
 #
 # Usage: scripts/install.sh [profile-dir]   (default: the default profile in ~/.librewolf)
 set -euo pipefail
@@ -27,11 +27,8 @@ cp -r "$root/chrome" "$dst"
 echo "installed $(find "$dst" -name '*.css' | wc -l) files to $dst"
 
 cat <<'EOF'
-Restart LibreWolf to apply. Prefs the rice expects (about:config):
-  toolkit.legacyUserProfileCustomizations.stylesheets = true
-  browser.nova.enabled = true
-  sidebar.revamp = true
-  sidebar.verticalTabs = false
+Restart LibreWolf to apply. For the prefs and shortcuts the rice expects, quit
+LibreWolf and run scripts/apply-settings.sh (try --dry-run first).
 Toolbar: remove the reload button and place the reset private browsing button
 next to the URL bar via Customize Toolbar.
 EOF

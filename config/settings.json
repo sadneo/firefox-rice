@@ -1,0 +1,87 @@
+{
+  "about": "Browser settings for the rice, outside userChrome.css. Applied by scripts/apply-settings.sh. Every entry has a `why`; the script ignores it. Tested: LibreWolf 160.0-1.",
+
+  "prefs": {
+    "toolkit.legacyUserProfileCustomizations.stylesheets": { "value": true, "why": "Load chrome/userChrome.css at all." },
+    "browser.nova.enabled": { "value": true, "why": "The rice targets the Nova redesign. Default in 160; pinned so it can't drift." },
+    "sidebar.revamp": { "value": true, "why": "The rice targets the revamped sidebar hosting Sidebery. Default in 160; pinned." },
+    "sidebar.verticalTabs": { "value": false, "why": "Sidebery owns the tab list, not native vertical tabs." },
+    "sidebar.visibility": { "value": "hide-on-close", "why": "No launcher strip next to Sidebery." },
+    "sidebar.main.tools": { "value": ",passwords", "why": "Revamp tool list: only Passwords. Ctrl+B / Ctrl+H still open Bookmarks / History." },
+    "browser.toolbars.bookmarks.visibility": { "value": "never", "why": "No bookmarks toolbar." },
+    "browser.download.autohideButton": { "value": true, "why": "Downloads button only appears when there are downloads." },
+    "browser.theme.toolbar-theme": { "value": 1, "why": "Light browser chrome, matching Flexoki Light." },
+    "extensions.activeThemeID": { "value": "{cb1e6534-4545-429e-9ee6-bc50c22ad5e2}", "why": "Flexoki Light theme (must be installed)." },
+    "layout.css.prefers-color-scheme.content-override": { "value": 1, "why": "Websites get the light colour scheme." },
+
+    "ui.key.menuAccessKey": { "value": 0, "why": "The hidden menubar stops taking Alt+letter (Alt+Shift+H opened Help instead of Sidebery's outdent). Tapping Alt no longer shows the menubar." },
+    "ui.key.menuAccessKeyFocuses": { "value": false, "why": "Tapping Alt doesn't focus the menubar." },
+    "permissions.default.shortcuts": { "value": 2, "why": "Pages can't swallow browser or extension shortcuts with preventDefault(). Per site: padlock > Permissions > Override Keyboard Shortcuts." },
+    "ui.key.contentAccess": { "value": 0, "why": "Turns off page accesskeys (Alt+Shift+letter), so Wikipedia's Alt+Shift+H (History) can't steal Sidebery's outdent." },
+
+    "browser.startup.page": { "value": 3, "why": "Restore the previous session (Sidebery's tree lives in it)." },
+    "general.autoScroll": { "value": true, "why": "Middle-click autoscroll." },
+    "findbar.highlightAll": { "value": true, "why": "Find bar highlights every match." },
+    "accessibility.typeaheadfind.flashBar": { "value": 0, "why": "No flashing find bar on type-ahead find." },
+    "browser.settings-redesign.enabled": { "value": false, "why": "Classic about:preferences." },
+    "browser.bookmarks.showMobileBookmarks": { "value": false, "why": "Hide the Mobile Bookmarks folder." },
+    "browser.ml.enable": { "value": true, "why": "Local ML features (link previews and others) on." },
+    "browser.download.useDownloadDir": { "value": true, "why": "Save downloads without asking where." },
+
+    "identity.fxaccounts.enabled": { "value": true, "why": "Firefox Sync on (LibreWolf turns it off)." },
+    "browser.contentblocking.category": { "value": "strict", "why": "Enhanced Tracking Protection: Strict." },
+    "privacy.resistFingerprinting": { "value": false, "why": "RFP off (LibreWolf turns it on)." },
+    "privacy.fingerprintingProtection": { "value": true, "why": "Lighter fingerprinting protection instead of RFP." },
+    "privacy.globalprivacycontrol.enabled": { "value": false, "why": "Don't send the GPC signal." },
+    "dom.security.https_only_mode": { "value": false, "why": "HTTPS-Only mode off." },
+    "privacy.history.custom": { "value": true, "why": "History: use custom settings." },
+    "privacy.sanitize.sanitizeOnShutdown": { "value": false, "why": "Don't clear data on shutdown (keeps cookies and the session)." },
+    "privacy.clearOnShutdown_v2.browsingHistoryAndDownloads": { "value": true, "why": "What would be cleared if clearing on shutdown were on." },
+    "privacy.clearOnShutdown_v2.historyFormDataAndDownloads": { "value": true, "why": "What would be cleared if clearing on shutdown were on." },
+    "privacy.clearHistory.cache": { "value": false, "why": "Clear History dialog: don't tick cache." },
+    "privacy.clearHistory.cookiesAndStorage": { "value": false, "why": "Clear History dialog: don't tick cookies." },
+    "browser.formfill.enable": { "value": true, "why": "Remember form and search history." },
+    "browser.search.suggest.enabled": { "value": true, "why": "Search suggestions in the URL bar." },
+    "signon.autofillForms": { "value": true, "why": "Autofill saved logins." },
+    "signon.generation.enabled": { "value": false, "why": "No built-in password generator (1Password does it)." },
+    "signon.management.page.breach-alerts.enabled": { "value": false, "why": "No breach alerts in the password manager." },
+    "media.eme.enabled": { "value": true, "why": "DRM video playback." }
+  },
+
+  "keys": {
+    "key_selectTab1": { "why": "about:keyboard: clear Alt+1 (Select tab 1) so it goes to Sidebery's unload." },
+    "key_selectTab2": { "why": "about:keyboard: clear Alt+2 (Select tab 2); reserved for bookmarking." },
+    "key_selectTab3": { "why": "about:keyboard: clear Alt+3 (Select tab 3) so it goes to Sidebery's group." },
+    "key_selectTab4": { "why": "about:keyboard: clear Alt+4 (Select tab 4) so it goes to Sidebery's flatten." }
+  },
+
+  "shortcuts": {
+    "{3c078156-979c-498b-8990-85f7987dd929}": {
+      "name": "Sidebery",
+      "why": "about:addons > gear > Manage Extension Shortcuts. A key string sets it, \"\" clears it, null resets to Sidebery's default. Related Sidebery settings (not applied by the script, set them in Sidebery > Settings > Keybindings): Select the active tab first = off, Cyclically = off.",
+      "keys": {
+        "switch_to_next_tab": "Alt+J",
+        "switch_to_prev_tab": "Alt+K",
+        "next_panel": "Alt+L",
+        "prev_panel": "Alt+H",
+        "move_tabs_down": "Alt+Shift+J",
+        "move_tabs_up": "Alt+Shift+K",
+        "tabs_indent": "Alt+Shift+L",
+        "tabs_outdent": "Alt+Shift+H",
+        "new_tab_in_group": "Alt+T",
+        "new_tab_on_panel": "",
+
+        "unload_tabs": "Alt+1",
+        "group_tabs": "Alt+3",
+        "flatten_tabs": "Alt+4",
+
+        "down": "Alt+N",
+        "up": "Alt+O",
+        "down_shift": "Alt+Shift+N",
+        "up_shift": "Alt+Shift+O",
+        "reset_selection": "Alt+G",
+        "activate": "Alt+Space"
+      }
+    }
+  }
+}
