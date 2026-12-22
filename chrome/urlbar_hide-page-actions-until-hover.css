@@ -23,6 +23,6 @@
   pointer-events: none !important;
 }
 
-#urlbar:not(:hover, [focused]) #urlbar-go-button {
+#urlbar:not(:hover, [focused]) .urlbar-go-button {
   display: none !important;
 }
