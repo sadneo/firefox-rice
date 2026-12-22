@@ -4,7 +4,7 @@ What the rice is going for, in five decisions. Every file in
 [`chrome/`](../chrome/) serves one of them. See
 [`reference/v1/`](../reference/v1/README.md) for how each one looks.
 
-![window at rest](../reference/v1/window.png)
+![window at rest](../reference/v2/window.png)
 
 ## 1. Tabs live only in the sidebar
 
