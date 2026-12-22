@@ -9,7 +9,7 @@
 #        RICE_KEEP=1          keep the temp profile for debugging
 #        RICE_REBUILD=1       force a rebuild of the cached template profile
 #        RICE_PREFS=...       extra user_pref() lines for this run only
-#        RICE_SETTINGS=1      apply config/settings.json (scripts/apply-settings.sh) to the profile
+#        RICE_SETTINGS=1      apply config/settings.json (prefs and shortcuts) to the profile
 #        RICE_NO_SESSION=1    skip the imported real session (use test tabs)
 #        RICE_KEYS="ctrl+e ..." after the first capture, focus the window, press
 #                             each combo (wtype) and capture again as <out>-N.png
@@ -65,7 +65,7 @@ trap cleanup EXIT
 # (incl. the repo path: the profile stores absolute paths) change.
 sidebery=$cache/sidebery # from scripts/import-sidebery.sh (optional)
 stamp=$( { echo "$root"; cat "$root/test/user.js" "$root/test/extensions.txt"; readlink -f "$(command -v librewolf)";
-  [[ -f $sidebery/uuid ]] && find "$sidebery" -type f -printf '%P %s %T@\n' | sort; } | sha256sum | cut -c1-16)
+  if [[ -f $sidebery/uuid ]]; then find "$sidebery" -type f -printf '%P %s %T@\n' | sort; fi; } | sha256sum | cut -c1-16)
 
 build_template() {
   echo "building template profile ($stamp)..." >&2
@@ -82,7 +82,7 @@ build_template() {
   fi
 
   local ids=()
-  while read -r id url; do
+  while read -r id url _; do
     [[ -z $id || $id == \#* ]] && continue
     local xpi="$cache/${url##*/}"
     [[ -s $xpi ]] || curl -fsSL -o "$xpi" "$url"
@@ -134,8 +134,12 @@ if [[ -s $session ]]; then
 fi
 # One-off pref overrides, e.g. RICE_PREFS='user_pref("browser.nova.enabled", false);'
 [[ -z ${RICE_PREFS:-} ]] || printf '%s\n' "$RICE_PREFS" >>"$profile/user.js"
-# Settings from config/settings.json, as scripts/apply-settings.sh would apply them.
-[[ ${RICE_SETTINGS:-0} != 1 ]] || "$root/scripts/apply-settings.sh" "$profile" >&2
+if [[ ${RICE_SETTINGS:-0} == 1 ]]; then
+  jq -r '.prefs[] | to_entries[] | "user_pref(\(.key | tojson), \(.value.value | tojson));"' \
+    "$root/config/settings.json" >>"$profile/user.js"
+  python3 "$root/scripts/migrate.py" --settings "$root/config/settings.json" --chrome "$root/chrome" \
+    migrate --profile "$profile" >&2
+fi
 # Serve the test page from the temp profile so the URL bar shows no home path.
 if (( test_tabs )); then
   cp "$root/test/page.html" "$profile/page.html"

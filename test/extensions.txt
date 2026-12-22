@@ -1,5 +1,5 @@
-# Extensions sideloaded into the test profile: <addon-id> <xpi-url>
-# Pinned to the versions in the real profile.
-{3c078156-979c-498b-8990-85f7987dd929} https://addons.mozilla.org/firefox/downloads/file/4903712/sidebery-5.6.1.xpi
-{cb1e6534-4545-429e-9ee6-bc50c22ad5e2} https://addons.mozilla.org/firefox/downloads/file/4180413/flexoki_light-1.0.xpi
-{d634138d-c276-4fc8-924b-40a0ea21d284} https://addons.mozilla.org/firefox/downloads/file/5266358/1password_x_password_manager-8.12.46.29.xpi
+# Extensions sideloaded into the test profile: <addon-id> <xpi-url> <hash>
+# Pinned to the versions in the real profile. The hash (nix store prefetch-file <url>) is for nix/vm-test.nix.
+{3c078156-979c-498b-8990-85f7987dd929} https://addons.mozilla.org/firefox/downloads/file/4903712/sidebery-5.6.1.xpi sha256-6KCktVarfdU2iXwYFq+dCRgDAiMGjqZoOgQ3YQOmyvI=
+{cb1e6534-4545-429e-9ee6-bc50c22ad5e2} https://addons.mozilla.org/firefox/downloads/file/4180413/flexoki_light-1.0.xpi sha256-98SaDlJv5LT2yjyuO3baaRU4IpybseyXHkI+zDJ3U2Q=
+{d634138d-c276-4fc8-924b-40a0ea21d284} https://addons.mozilla.org/firefox/downloads/file/5266358/1password_x_password_manager-8.12.46.29.xpi sha256-wQQm1/CRpRjsbJMVJAnJmi1EVE5IeniEwAwrNt9CwTQ=
