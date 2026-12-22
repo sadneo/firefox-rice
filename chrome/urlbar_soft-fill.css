@@ -3,7 +3,7 @@
  * (the theme's field colour matches the toolbar, so the field would otherwise
  * be invisible), slightly stronger on hover and while focused. The open
  * dropdown keeps the stock popup background.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 #urlbar:not([open]) > .urlbar-background {

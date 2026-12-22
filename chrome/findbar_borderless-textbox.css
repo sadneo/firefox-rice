@@ -2,7 +2,7 @@
  * Borderless find textbox sized from the find bar width, with the match count
  * drawn inside its end edge. Other find bar labels are hidden. Keyboard focus
  * still shows the standard focus ring.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 .findbar-textbox {

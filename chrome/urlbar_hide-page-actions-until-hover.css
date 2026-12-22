@@ -9,7 +9,7 @@
  * the bar, they keep their size and position without taking space from the
  * URL. While one of them has its panel open ([open] on the anchor) they stay
  * shown, so moving the pointer into the panel doesn't pull the anchor away.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 #urlbar .urlbar-input-container {

@@ -2,7 +2,7 @@
  * Collapse the Extensions (puzzle) button and reveal it after a short delay when
  * hovering the ☰ menu button or the button itself, or when it is open or needs
  * attention. Always shown in Customize mode.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 #unified-extensions-button {

@@ -1,7 +1,7 @@
 /*
  * Shared tokens for the rice. Every custom property the feature files use is
  * defined here, prefixed --rice- so it can't collide with Firefox's own.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 :root {

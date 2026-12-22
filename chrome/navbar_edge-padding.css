@@ -2,7 +2,7 @@
  * Even out the space at both ends of the nav bar when buttons around them are
  * collapsed, so the first and last visible items sit the same distance from the edge.
  * On wide windows the last item lines up with the URL bar's margin instead.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 #nav-bar-customization-target > :first-child:not([disabled], #unified-extensions-button) {

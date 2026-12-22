@@ -2,7 +2,7 @@
  * Replace the find bar's labelled checkboxes with compact text-icon toggles:
  * [ab] highlight all, Aa match case, àë match diacritics, underlined ab whole words.
  * Visibility and order come from the --rice-findbar-* toggles in variables.css.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 .findbar-container > checkbox {

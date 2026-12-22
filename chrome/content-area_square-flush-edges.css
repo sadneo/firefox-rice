@@ -5,7 +5,7 @@
  * hairline between sidebar and page. The splitter keeps its 4px grab area but
  * overlaps the hairline instead of taking up space, and keeps the revamp hover
  * highlight so it's easy to find.
- * Tested: LibreWolf 160.0-1
+ * Tested: LibreWolf 161.0-1
  */
 
 #tabbrowser-tabpanels .browserContainer {
